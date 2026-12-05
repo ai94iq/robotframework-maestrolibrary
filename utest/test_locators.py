@@ -51,6 +51,19 @@ class MatchesTest(unittest.TestCase):
     def test_id(self):
         self.assertEqual(self.find("id=root")[0]["rid"], "root")
 
+    def test_id_matches_full_resource_id_or_part_after_last_slash(self):
+        fab = {"rid": "org.fossify.contacts:id/fragment_fab"}
+        for locator in ("id=fragment_fab", "id=org.fossify.contacts:id/fragment_fab", "id_regex=fragment_.*",
+                        "id_regex=org\\.fossify.*fab"):
+            with self.subTest(locator=locator):
+                self.assertTrue(matches(fab, to_selector(locator)))
+
+    def test_id_stays_literal_and_whole(self):
+        fab = {"rid": "org.fossify.contacts:id/fragment_fab"}
+        for locator in ("id=fab", "id=id/fragment_fab", "id=fragment.fab", "id_regex=fragment"):
+            with self.subTest(locator=locator):
+                self.assertFalse(matches(fab, to_selector(locator)))
+
 
 if __name__ == "__main__":
     unittest.main()

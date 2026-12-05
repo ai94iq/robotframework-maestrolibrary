@@ -42,9 +42,13 @@ def _split(locator):
 
 
 def matches(element, selector):
-    """True if an `inspect_screen` element matches a Maestro selector made by `to_selector`."""
+    """True if an `inspect_screen` element matches a Maestro selector made by `to_selector`.
+
+    An id matches the whole resource id or the part after its last ``/``, as Maestro's id filter does.
+    """
     if "id" in selector:
-        return bool(re.fullmatch(selector["id"], element.get("rid", ""), re.S))
+        rid = element.get("rid") or ""
+        return any(re.fullmatch(selector["id"], part, re.S) for part in {rid, rid.rsplit("/", 1)[-1]})
     if "text" in selector:
         return any(
             re.fullmatch(selector["text"], element.get(key, ""), re.S) for key in ("txt", "a11y", "hint")

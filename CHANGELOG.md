@@ -16,6 +16,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 - [0.1.2](#012---2026-10-07) to [0.1.0](#010---2026-10-07)
 
 ## [Unreleased]
+### Fixed
+- `Page Should Contain Element`, `Page Should Not Contain Element` and the other screen
+  snapshot checks match `id=` and `id_regex=` against the whole resource id or the part after
+  its last `/`, as Maestro does, so `id=fragment_fab` finds `org.app:id/fragment_fab`.
 
 ## [1.0.2] - 2026-11-05
 ### Changed
