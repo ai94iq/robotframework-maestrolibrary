@@ -49,6 +49,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
   and `toggleDarkMode` is listed as reachable through `Run Flow`.
 - The README and the release notes say the macOS Studio window has not been run on a real Mac,
   that Studio has not been tried against an iOS simulator, and how to use your own FFmpeg or Qt.
+- `docs/distribution.md` says CI runs when a release is published, not on every push; `docs/maestro-cli.md` lists the swipe-from-point, `relativePoint`, `retryTapIfNoChange` and `setClipboard` flow forms as reachable through `Run Flow`.
 - The project site was redesigned.
 
 ## [1.0.2] - 2026-11-05

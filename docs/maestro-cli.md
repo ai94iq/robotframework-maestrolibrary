@@ -15,7 +15,7 @@ The library talks to `maestro mcp`. What the other `maestro` subcommands do, and
 Flow commands without a keyword, still reachable with `Run Flow`: the AI assertions (need a
 Maestro Cloud key), `inputRandom*`, clipboard commands (the copied text stays inside one flow),
 `repeat`/`retry` (use Robot's FOR and `Wait Until Keyword Succeeds`), `runScript`/`evalScript`,
-`toggleAirplaneMode`, `toggleDarkMode`/`assertDarkMode`/`assertLightMode` (measured on 2.13.0), `clearKeychain` (iOS), `doubleTapOn`.
+`swipe` from a point inside an element, `relativePoint` taps, `retryTapIfNoChange: false` on a tap (the `Tap` keyword leaves Maestro's own retry as it is), `setClipboard`, `toggleAirplaneMode`, `toggleDarkMode`/`assertDarkMode`/`assertLightMode` (measured on 2.13.0), `clearKeychain` (iOS), `doubleTapOn`.
 
 Each `maestro mcp` process reinstalls Maestro's driver app on the device once, when it first
 connects (Maestro hard-codes it). The library keeps one process for the whole run.

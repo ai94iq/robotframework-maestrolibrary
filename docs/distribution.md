@@ -3,9 +3,9 @@
 MIT licensed. Source and issues: https://github.com/ai94iq/robotframework-maestrolibrary. Package: https://pypi.org/project/robotframework-maestrolibrary/
 
 ## How a release is published
-`.github/workflows/ci.yml` runs the device-free checks on every push and pull request (unit tests
+`.github/workflows/ci.yml` runs only when a GitHub release is published, so run the same checks locally before pushing (unit tests
 with a coverage gate, bandit, pip-audit, a Robot dry run of `atest`, libdoc, build and
-`twine check --strict`). A `vX.Y.Z` tag runs them, then checks that the tag equals `__version__`
+`twine check --strict`). The release runs them, then checks that the tag equals `__version__`
 and publishes the wheel and sdist to PyPI.
 
 ## Turning on publishing (once)
