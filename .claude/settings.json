@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest:*)",
+      "Bash(python -m coverage:*)",
+      "Bash(python -m unittest:*)",
+      "Bash(python -m robot --dryrun:*)",
+      "Bash(python -m bandit:*)",
+      "Bash(python -m pyright:*)",
+      "Bash(python -m build:*)",
+      "Bash(python -m twine check:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git tag:*)",
+      "Bash(gh release:*)",
+      "Bash(twine upload:*)"
+    ]
+  }
+}
