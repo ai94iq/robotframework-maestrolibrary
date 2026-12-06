@@ -33,6 +33,17 @@ def to_locator(selector):
     return None
 
 
+def _inside(selector):
+    """Returns the locator and the point of a selector that points inside an element, or None."""
+    if not isinstance(selector, dict) or "point" not in selector or len(selector) < 2:
+        return None
+    rest = {k: v for k, v in selector.items() if k not in ("point", "label")}
+    locator = to_locator(rest)
+    if locator is None or locator.startswith("point="):
+        return None
+    return locator, str(selector["point"]).replace(" ", "")
+
+
 def _seconds(ms):
     return f"{int(ms) / 1000:g}s"
 
@@ -64,6 +75,31 @@ def _step(command, app_id):
                    "clearState": "Clear Application State"}[name]
         target = arg or (app_id if name == "stopApp" else None)
         return [keyword, target] if target else ([keyword] if name != "stopApp" else ["Close Application"])
+    if name == "tapOn" and (inside := _inside(arg)):
+        return ["Tap Element At", *inside]
+    if name == "swipe" and isinstance(arg, dict) and set(arg) <= {"from", "direction", "duration"}             and "direction" in arg and isinstance(arg.get("from"), dict):
+        origin = arg["from"]
+        found = _inside(origin)
+        locator, point = found if found else (to_locator(origin), None)
+        direction = str(arg["direction"]).upper()
+        if locator is None or direction not in ("UP", "DOWN", "LEFT", "RIGHT"):
+            return None
+        step: list = ["Swipe From Element", locator, direction]
+        if point:
+            step.append(("point", point))
+        if "duration" in arg:
+            step.append(("duration", _seconds(arg["duration"])))
+        return step
+    if isinstance(name, str) and name.startswith("inputRandom"):
+        kind = name[len("inputRandom"):]
+        kinds = ("Text", "Number", "Email", "PersonName", "CityName", "CountryName", "ColorName")
+        if kind not in kinds:
+            return None
+        if arg is None:
+            return ["Input Random", kind]
+        if isinstance(arg, dict) and set(arg) == {"length"} and kind in ("Text", "Number"):
+            return ["Input Random", kind, ("length", str(arg["length"]))]
+        return None
     if name in ("tapOn", "longPressOn"):
         repeat = arg.get("repeat", 1) if isinstance(arg, dict) else 1
         selector = {k: v for k, v in arg.items() if k != "repeat"} if isinstance(arg, dict) else arg
@@ -135,7 +171,17 @@ def convert(text, name="Recorded Flow"):
     commands = docs[-1] if docs and isinstance(docs[-1], list) else []
     app_id = config.get("appId")
     steps = []
-    for command in commands:
+    pasted = False
+    for index, command in enumerate(commands):
+        if pasted:
+            pasted = False
+            continue
+        following = commands[index + 1] if index + 1 < len(commands) else None
+        clip = command.get("setClipboard") if isinstance(command, dict) and len(command) == 1 else None
+        if isinstance(clip, (str, int, float)) and following == "pasteText":
+            steps.append(["Paste Text", str(clip)])
+            pasted = True
+            continue
         step = _step(command, app_id)
         if step is None:
             # Flow style keeps the YAML on one line with single spaces, so Robot reads one cell.

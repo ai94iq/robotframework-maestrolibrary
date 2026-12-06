@@ -543,6 +543,41 @@ class IOSTest(KeywordTest):
         self.assertEqual(self.steps(), [{"pressKey": "Home"}, {"pressKey": "Enter"}])
 
 
+class FlowCommandKeywordsTest(KeywordTest):
+    def test_swipe_from_element_starts_inside_it(self):
+        self.run_kw("swipe_from_element", "id=pager", "left", point="50%, 80%", duration=timedelta(milliseconds=400))
+        self.run_kw("swipe_from_element", "text=Card", "UP")
+        self.assertEqual(self.steps(), [
+            {"swipe": {"from": {"id": "pager", "point": "50%,80%"}, "direction": "LEFT", "duration": 400}},
+            {"swipe": {"from": {"text": "Card"}, "direction": "UP", "duration": 1000}},
+        ])
+
+    def test_swipe_from_element_rejects_a_bad_direction_and_a_point_locator(self):
+        with self.assertRaisesRegex(ValueError, "Direction must be one of"):
+            self.run_kw("swipe_from_element", "id=pager", "north")
+        with self.assertRaisesRegex(ValueError, "not a point"):
+            self.run_kw("swipe_from_element", "point=50%,50%", "UP", point="10%,10%")
+        self.assertFalse(os.path.exists(self.log))
+
+    def test_tap_element_at(self):
+        self.run_kw("tap_element_at", "id=slider", "90%,50%")
+        self.assertEqual(self.steps(), [{"tapOn": {"id": "slider", "point": "90%,50%"}}])
+
+    def test_input_random(self):
+        self.run_kw("input_random")
+        self.run_kw("input_random", "Number", length=6)
+        self.run_kw("input_random", "PersonName")
+        self.assertEqual(self.steps(), ["inputRandomText", {"inputRandomNumber": {"length": 6}},
+                                        "inputRandomPersonName"])
+        with self.assertRaisesRegex(ValueError, "applies to Text and Number"):
+            self.run_kw("input_random", "Email", length=3)
+
+    def test_paste_text_sets_and_pastes_in_one_call(self):
+        self.run_kw("paste_text", "hello")
+        self.assertEqual(self.steps(), [{"setClipboard": "hello"}, "pasteText"])
+        self.assertEqual(len(self.headers()), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -7,6 +7,9 @@ from ..locators import matches, to_selector
 from ..mcp import MaestroError
 
 
+DIRECTIONS = ("UP", "DOWN", "LEFT", "RIGHT")
+
+
 def ms(duration):
     """Milliseconds of a timedelta; an int already is milliseconds (AppiumLibrary's old form)."""
     return duration if isinstance(duration, int) else int(duration.total_seconds() * 1000)
@@ -37,6 +40,31 @@ class TouchKeywords:
         | `Swipe By Percent` | 50 | 80 | 50 | 20 | # scrolls content up |
         """
         self._swipe(f"{start_x:g}%, {start_y:g}%", f"{end_x:g}%, {end_y:g}%", duration)
+
+    @keyword
+    def swipe_from_element(self, locator: str, direction: str, point: str | None = None,
+                           duration: int | timedelta = timedelta(seconds=1)):
+        """Swipes ``UP``, ``DOWN``, ``LEFT`` or ``RIGHT`` starting on the element matching `locator`.
+
+        `point` starts the swipe at that spot inside the element (``50%,80%``, percent of the
+        element) instead of its centre.
+
+        | `Swipe From Element` | id=pager | LEFT |
+        | `Swipe From Element` | id=sheet | UP | point=50%,90% |
+        """
+        direction = direction.strip().upper()
+        if direction not in DIRECTIONS:
+            raise ValueError(f"Direction must be one of {', '.join(DIRECTIONS)}, not '{direction}'.")
+        origin = self._inside(locator, point)
+        self.lib.run_commands({"swipe": {"from": origin, "direction": direction, "duration": ms(duration)}})
+
+    @keyword
+    def tap_element_at(self, locator: str, point: str):
+        """Taps the spot `point` inside the element matching `locator`, in percent of the element.
+
+        | `Tap Element At` | id=slider | 90%,50% |
+        """
+        self.lib.run_commands({"tapOn": self._inside(locator, point)})
 
     @keyword
     def scroll_down(self, locator: str, timeout: timedelta = timedelta(seconds=10),
@@ -72,6 +100,15 @@ class TouchKeywords:
     def long_press(self, locator: str):
         """Long-presses the element matching `locator`."""
         self.lib.run_commands({"longPressOn": to_selector(locator)})
+
+    @staticmethod
+    def _inside(locator, point):
+        selector = to_selector(locator)
+        if point is None:
+            return selector
+        if "point" in selector:
+            raise ValueError("Use an id=, text= or regex= locator with `point`, not a point= locator.")
+        return {**selector, "point": point.replace(" ", "")}
 
     def _swipe(self, start, end, duration):
         self.lib.run_commands({"swipe": {"start": start, "end": end, "duration": ms(duration)}})

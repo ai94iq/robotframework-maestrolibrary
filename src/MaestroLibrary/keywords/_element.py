@@ -14,6 +14,7 @@ ABBREVIATIONS = {"bounds": "b", "text": "txt", "resource-id": "rid", "content-de
 DEFAULTS = {"enabled": True, "clickable": False, "focused": False, "selected": False, "checked": False,
             "scroll": False, "txt": "", "hint": "", "rid": "", "a11y": "", "cls": ""}
 State = Literal["visible", "not visible", "enabled", "disabled"]
+RandomKind = Literal["Text", "Number", "Email", "PersonName", "CityName", "CountryName", "ColorName"]
 
 
 def contains(text):
@@ -55,6 +56,31 @@ class ElementKeywords:
         """Like `Input Text`, but the text is never logged."""
         logger.info(f"Typing password into '{locator}'.")
         self.lib.run_commands({"tapOn": to_selector(locator)}, {"inputText": text}, log=False)
+
+    @keyword
+    def input_random(self, kind: RandomKind = "Text", length: int | None = None):
+        """Types random data into the focused element: ``Text``, ``Number``, ``Email``,
+        ``PersonName``, ``CityName``, ``CountryName`` or ``ColorName``.
+
+        `length` sets the size of ``Text`` and ``Number``. Maestro does not return what it typed;
+        read it back from the field.
+
+        | `Input Random` | Email |
+        | `Input Random` | Number | length=6 |
+        """
+        name = f"inputRandom{kind}"
+        if length is not None and kind not in ("Text", "Number"):
+            raise ValueError(f"`length` applies to Text and Number, not {kind}.")
+        self.lib.run_commands({name: {"length": length}} if length is not None else name)
+
+    @keyword
+    def paste_text(self, text: str):
+        """Puts `text` on the clipboard and pastes it into the focused element.
+
+        Both steps run in one Maestro call because the clipboard does not last across calls
+        (measured on Maestro 2.13.0).
+        """
+        self.lib.run_commands({"setClipboard": text}, "pasteText")
 
     @keyword
     def input_text_into_current_element(self, text: str):

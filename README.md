@@ -102,6 +102,8 @@ Maestro-only keywords:
 - UI diff: `Save Source` (the view hierarchy to a file), `Source Should Match Baseline` (fails on
   added, removed or renamed ids, texts and classes, ignoring bounds; writes the baseline when it
   is missing or `update=True`).
+- Flow commands: `Swipe From Element` (start inside an element, optionally at a `point`), `Tap Element At`,
+  `Input Random` (Text, Number, Email, PersonName, CityName, CountryName, ColorName), `Paste Text`.
 - `Wait For Animation To End`, `Is Keyboard Shown`.
 - Android: `Start Screen Mirroring` / `Stop Screen Mirroring` (scrcpy).
 

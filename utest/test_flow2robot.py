@@ -57,6 +57,29 @@ class Flow2RobotTest(unittest.TestCase):
             "    Run Flow    - {tapOn: A, back: null}",
         ])
 
+    def test_inside_swipe_random_and_paste(self):
+        flow = """\
+- tapOn: {id: slider, point: '90%, 50%'}
+- swipe: {from: {id: pager, point: '50%,80%'}, direction: up, duration: 400}
+- swipe: {from: {text: Card}, direction: LEFT}
+- inputRandomEmail
+- inputRandomNumber: {length: 6}
+- inputRandomEmail: {length: 3}
+- setClipboard: abc
+- pasteText
+- setClipboard: lone
+"""
+        self.assertEqual(convert(flow).splitlines()[5:], [
+            "    Tap Element At    id\\=slider    90%,50%",
+            "    Swipe From Element    id\\=pager    UP    point=50%,80%    duration=0.4s",
+            "    Swipe From Element    text\\=Card    LEFT",
+            "    Input Random    Email",
+            "    Input Random    Number    length=6",
+            "    Run Flow    - {inputRandomEmail: {length: 3}}",
+            "    Paste Text    abc",
+            "    Run Flow    - {setClipboard: lone}",
+        ])
+
     def test_escape(self):
         self.assertEqual(escape(""), "${EMPTY}")
         self.assertEqual(escape("a   b "), "a \\ \\ b\\ ")

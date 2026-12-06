@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 ## Contents
 
 - [Unreleased](#unreleased)
+- [1.2.0](#120---2026-12-06)
 - [1.1.0](#110---2026-12-06)
 - [1.0.2](#102---2026-11-05)
 - [1.0.1](#101---2026-11-03)
@@ -17,6 +18,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 - [0.1.2](#012---2026-10-07) to [0.1.0](#010---2026-10-07)
 
 ## [Unreleased]
+
+## [1.2.0] - 2026-12-06
+### Added
+- `Swipe From Element` swipes up, down, left or right from an element, or from a `point` inside it (Maestro 2.8.0 syntax).
+- `Tap Element At` taps a point inside an element, in percent of the element.
+- `Input Random` types random Text, Number, Email, PersonName, CityName, CountryName or ColorName into the focused field; `length` sets the size of Text and Number.
+- `Paste Text` sets the clipboard and pastes in one Maestro call.
+- `flow2robot` converts the matching flow commands: `swipe` from an element, `tapOn` with a `point`, `inputRandom*` and `setClipboard` followed by `pasteText`.
+
+### Documentation
+- `docs/maestro-cli.md` lists which flow commands have a keyword and which stay with `Run Flow`, and records that Maestro 2.13.0 rejects `relativePoint` and keeps `retryTapIfNoChange` working.
 
 ## [1.1.0] - 2026-12-06
 ### Added
