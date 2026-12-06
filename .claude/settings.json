@@ -11,13 +11,22 @@
       "Bash(python -m twine check:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
-      "Bash(git log:*)"
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)"
     ],
     "ask": [
       "Bash(git push:*)",
       "Bash(git tag:*)",
       "Bash(gh release:*)",
-      "Bash(twine upload:*)"
+      "Bash(twine upload:*)",
+      "Bash(python -m twine upload:*)"
+    ],
+    "deny": [
+      "Bash(git reset --hard:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(rm -rf:*)"
     ]
   }
 }
