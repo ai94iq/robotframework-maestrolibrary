@@ -22,3 +22,9 @@ On Linux, Qt also needs the system's X11 or Wayland libraries (Debian and Ubuntu
 **Licenses**: Studio is MIT. The bundles also ship Qt (PySide6, LGPL-3.0), an LGPL FFmpeg built for H.264 decoding
 only (no GPL parts), PyAV (BSD), grpcio (Apache-2.0) and Robot Framework (Apache-2.0); every license text, and where
 the FFmpeg source comes from, is in the bundle's `licenses` folder.
+
+**Using your own FFmpeg or Qt**: the Linux folder and the macOS app keep FFmpeg and Qt as separate shared libraries
+you can replace. The Windows file is a single `.exe`; to change FFmpeg or Qt there, rebuild it from the source with
+`packaging/build_ffmpeg.py` and `packaging/build_bundle.py`.
+
+**Not tested on a real Mac**: CI builds and self-checks the macOS bundles, but nobody has run the Studio window on a Mac yet.

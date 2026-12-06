@@ -29,6 +29,7 @@ Current work: **MaestroLibrary Studio**. A native Qt (PySide6) window shows the 
 - [x] FFmpeg pin moved to 9.0.3 (2026-12-06): its changelog fixes swscale writes past the width and a 64-bit size in cbs_h2645, both in what the bundle builds; 9.1 is a new minor and was left; the bundle build in CI is the first test of it
 - [x] Maestro: the driver proto (`maestro_android.proto`, viewHierarchy) is identical in cli-2.11.0 and cli-2.13.0; Maestro 2.13.0 is installed here; a device run of the tree read on 2.13.0 is not done
 - [x] CI Python matrix is 3.12 and 3.14 (`ci.yml`)
+- [x] LGPL relinking: Linux and macOS bundles keep shared libraries; the Windows onefile exe does not, so the release text says to rebuild from `packaging/` (2026-12-06)
 - [ ] Open: scrcpy 5.0.1 live stream check and the 2.13.0 tree read (device run); signing for the unsigned bundles; macOS desktop
 
 ## Measured (2026-10-10, Samsung A70, Android 15)
