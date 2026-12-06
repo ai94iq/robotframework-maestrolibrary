@@ -21,10 +21,10 @@ import time
 import urllib.error
 import urllib.request
 
-VERSION = "9.0.2"
+VERSION = "9.0.3"
 URL = f"https://ffmpeg.org/releases/ffmpeg-{VERSION}.tar.xz"
 # Checked against FFmpeg's release signature (key FCF986EA15E6E293A5644F10B4322F04D67658D8) on 2026-10-10.
-SHA256 = "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+SHA256 = "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da"
 CONFIGURE = [
     "--disable-everything", "--disable-autodetect", "--disable-programs", "--disable-doc", "--disable-network",
     "--enable-shared", "--disable-static",

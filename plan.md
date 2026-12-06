@@ -18,7 +18,7 @@ Current work: **MaestroLibrary Studio**. A native Qt (PySide6) window shows the 
 - [x] Typing through adb: plain text on Android goes through `adb shell input text`; other text and secrets stay on Maestro (2026-10-11)
 - [x] Task 7: README and CHANGELOG, skill line (both copies), CI jobs (Qt offscreen on Linux, Windows, macOS; pip-audit over the extras), security pass, wheel check (`d4ef116`)
 - [x] Task 7: CI tests green on ubuntu (check jobs), windows and macos (studio job): last full green run seen at `1120c10`
-- [x] Task 8: desktop bundles: LGPL decode-only FFmpeg 9.0.2 (`packaging/build_ffmpeg.py`), PyAV built on it, PyInstaller (`packaging/studio.spec`, `packaging/build_bundle.py`), `--self-check` license gate, CI `bundles` job on every run and `release-bundles` on tags
+- [x] Task 8: desktop bundles: LGPL decode-only FFmpeg 9.0.3 (`packaging/build_ffmpeg.py`), PyAV built on it, PyInstaller (`packaging/studio.spec`, `packaging/build_bundle.py`), `--self-check` license gate, CI `bundles` job on every run and `release-bundles` on tags
 - [x] Task 8 Linux: verified in WSL (Ubuntu 26.04) and in CI; macOS arm64 green in CI (self-check only, no Mac here)
 - [x] Task 8 Windows and macOS Intel: all four bundles green in CI at `6431908` (user, 2026-10-11). Windows fixes: bash from PATH (`ede0d9e`), --ffmpeg-dir with forward slashes because setuptools shlex-splits build options (`ea3b2e3`), import libraries copied from bin to lib (`6431908`). Local Windows build: MSYS2 in C:\msys64 plus VS Build Tools 2022, `.exe` 61 MB, self-check LGPL with no GPL parts
 - [x] Task 8: Windows `.exe` against the phone (2026-10-11): the first run opened a console window per adb or maestro call, and closing maestro's stopped the MCP server; fixed with CREATE_NO_WINDOW. Rebuilt: window after 4.3 s, live view and elements, no console windows, clean shutdown
@@ -26,7 +26,10 @@ Current work: **MaestroLibrary Studio**. A native Qt (PySide6) window shows the 
 - [x] Release 0.6.0 (tag `v0.6.0`, 2026-10-11): PyPI and the four Studio bundles with SHA256SUMS on the GitHub release
 - [x] Releases 0.7.0 (2026-10-14), 1.0.0 and 1.0.1 (2026-11-03), 1.0.2 (2026-11-05, latest tag `v1.0.2`); see CHANGELOG.md
 - [ ] Unreleased: snapshot checks match short resource ids (`cd8c185`)
-- [ ] Open: FFmpeg pin 9.0.2 against 9.0.3 and 9.1; Maestro version not recorded (latest cli-2.13.0); signing for the unsigned bundles; macOS desktop and CI Python matrix unverified
+- [x] FFmpeg pin moved to 9.0.3 (2026-12-06): its changelog fixes swscale writes past the width and a 64-bit size in cbs_h2645, both in what the bundle builds; 9.1 is a new minor and was left; the bundle build in CI is the first test of it
+- [x] Maestro: the driver proto (`maestro_android.proto`, viewHierarchy) is identical in cli-2.11.0 and cli-2.13.0; Maestro 2.13.0 is installed here; a device run of the tree read on 2.13.0 is not done
+- [x] CI Python matrix is 3.12 and 3.14 (`ci.yml`)
+- [ ] Open: scrcpy 5.0.1 live stream check and the 2.13.0 tree read (device run); signing for the unsigned bundles; macOS desktop
 
 ## Measured (2026-10-10, Samsung A70, Android 15)
 
