@@ -30,7 +30,8 @@ Current work: **MaestroLibrary Studio**. A native Qt (PySide6) window shows the 
 - [x] Maestro: the driver proto (`maestro_android.proto`, viewHierarchy) is identical in cli-2.11.0 and cli-2.13.0; Maestro 2.13.0 is installed here; the driver tree read on 2.13.0 was run on the Pixel_10_Pro_XL emulator (2026-12-06): one root, 1.6 s on the first read; `atest/uidiff.robot` passes 2 of 2 there
 - [x] CI Python matrix is 3.12 and 3.14 (`ci.yml`)
 - [x] LGPL relinking: Linux and macOS bundles keep shared libraries; the Windows onefile exe does not, so the release text says to rebuild from `packaging/` (2026-12-06)
-- [ ] Open: scrcpy 5.0.1 live stream check (scrcpy is not installed here); signing for the unsigned bundles; macOS desktop
+- [x] scrcpy 5.0.1 (SHA-256 b12a2c4e... as in scrcpy's docs) streams on the Pixel_10_Pro_XL emulator: first frame decoded 8.8 s after start (includes the server push), 9 frames at 484x1080 (2026-12-06)
+- [ ] Open: signing for the unsigned bundles (owner's call); macOS desktop and iOS simulator checks need a Mac
 
 ## Measured (2026-10-10, Samsung A70, Android 15)
 

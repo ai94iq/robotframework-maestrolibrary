@@ -39,5 +39,5 @@ python -m bandit -q -c pyproject.toml -r src
 
 - Local Windows bundle build: `build.cmd` in the session scratchpad (MSYS2 in C:\msys64, VS Build Tools 2022).
 - fms-flutter-automation: iOS hold lifted (owner, 2026-12-06); image change python:3.14-alpine still to do.
-- After `v1.1.0` is on PyPI, raise the skill floors.
+- Skill floors raised to 1.1.0 (2026-12-06).
 - Assertions and Launch still run through Maestro (5 to 14 s).
