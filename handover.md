@@ -21,7 +21,7 @@ python -m bandit -q -c pyproject.toml -r src
 
 ## Verified
 
-- Unit tests (188), coverage gate (85%; 91% now), bandit and the atest dry run pass at each commit; pip-audit clean; dependencies re-checked 2026-12-06 (PyPI lists no vulnerabilities for av 19.0.2 and pillow 13.0.0); the bundle pins moved to them and are untested until CI builds them.
+- Unit tests (188), coverage gate (85%; 91% now), bandit and the atest dry run pass at each commit; pip-audit clean; dependencies re-checked 2026-12-06 (PyPI lists no vulnerabilities for av 19.0.2 and pillow 13.0.0); the bundle pins moved to them; the Linux bundle built and self-checked in WSL on 2026-12-06 (LGPL, 5 frames decoded); Windows and macOS are untested until the release CI.
 - On the phone (Samsung A70, Android 15) and a Pixel 9 emulator, 2026-10-10, in the real window:
   - End to end 18 of 18: tap, type, Back, Launch, right-click assert, swipe, Inspect, inspector Tap, element list, element boxes, Undo, Pause, Save. The saved test replays with robot (PASS).
   - Screenshot fallback without scrcpy: the state reads screenshots, the view refreshes after each step, steps still record.

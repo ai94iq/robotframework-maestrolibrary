@@ -26,7 +26,7 @@ Current work: **MaestroLibrary Studio**. A native Qt (PySide6) window shows the 
 - [x] Release 0.6.0 (tag `v0.6.0`, 2026-10-11): PyPI and the four Studio bundles with SHA256SUMS on the GitHub release
 - [x] Releases 0.7.0 (2026-10-14), 1.0.0 and 1.0.1 (2026-11-03), 1.0.2 (2026-11-05, latest tag `v1.0.2`); see CHANGELOG.md
 - [ ] Unreleased: snapshot checks match short resource ids (`cd8c185`)
-- [x] FFmpeg pin moved to 9.0.3 (2026-12-06): its changelog fixes swscale writes past the width and a 64-bit size in cbs_h2645, both in what the bundle builds; 9.1 is a new minor and was left; the bundle build in CI is the first test of it
+- [x] FFmpeg pin moved to 9.0.3 (2026-12-06): its changelog fixes swscale writes past the width and a 64-bit size in cbs_h2645, both in what the bundle builds; 9.1 is a new minor and was left; built and self-checked on Linux in WSL (2026-12-06): FFmpeg 9.0.3 LGPL, av 19.0.2, pillow 13.0.0, PyInstaller 6.22.3, 5 frames decoded; Windows and macOS are first tested by the release CI
 - [x] Maestro: the driver proto (`maestro_android.proto`, viewHierarchy) is identical in cli-2.11.0 and cli-2.13.0; Maestro 2.13.0 is installed here; a device run of the tree read on 2.13.0 is not done
 - [x] CI Python matrix is 3.12 and 3.14 (`ci.yml`)
 - [x] LGPL relinking: Linux and macOS bundles keep shared libraries; the Windows onefile exe does not, so the release text says to rebuild from `packaging/` (2026-12-06)
