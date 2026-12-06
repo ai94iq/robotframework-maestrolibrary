@@ -2,7 +2,7 @@
 
 ## State (2026-12-06)
 
-- `main` is at `cd8c185` (one unreleased fix after tag `v1.0.2`, 2026-11-05); 0.6.0 brought Studio and its desktop bundles on the GitHub release. Python floor 3.12.
+- `main` is released as `v1.0.3` (2026-12-06; previous tag `v1.0.2`, 2026-11-05); 0.6.0 brought Studio and its desktop bundles on the GitHub release. Python floor 3.12.
 - Run: `python -m MaestroLibrary.studio [--device ID] [--app APP_ID] [--max-size PX] [--video-encoder NAME]`; `pip install -e ".[studio]"` installs PySide6 6.12.1, av 19.0.2 and grpcio 1.86.0. `--self-check [FILE]` checks a build without a device.
 - Code: `locators.py` (hit testing, locator choice), `studio.py` (`Session`, `main`, `self_check`), `stream.py` (`ScrcpyStream`), `driver.py` (`DriverReader`), `studio_qt.py` (window and workers), `studio_icons.py` (Lucide 1.55.0); `packaging/` builds the desktop bundles.
 - Threads: the UI; `ActionWorker` runs Maestro steps and screen reads in order (at most one read queued); a second `ActionWorker` sends Android touch steps (tap, long press, swipe, Back) and plain typing with adb (a failed adb call records nothing) and does line edits; steps change worker only when the other is idle; `StreamReader` decodes the scrcpy stream, keeping the newest frame. The MCP client takes one call at a time.
@@ -39,5 +39,5 @@ python -m bandit -q -c pyproject.toml -r src
 
 - Local Windows bundle build: `build.cmd` in the session scratchpad (MSYS2 in C:\msys64, VS Build Tools 2022).
 - fms-flutter-automation: iOS hold lifted (owner, 2026-12-06); image change python:3.14-alpine still to do.
-- Release the unreleased fix only when the owner says so, then raise the skill floors.
+- After `v1.0.3` is on PyPI, raise the skill floors.
 - Assertions and Launch still run through Maestro (5 to 14 s).

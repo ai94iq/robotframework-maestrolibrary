@@ -26,8 +26,8 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-convert = ["pyyaml>=6.0.3"]   # flow2robot
-studio = ["PySide6>=6.12.0", "av>=19.0.1", "grpcio>=1.84.0"]   # python -m MaestroLibrary.studio
+convert = ["pyyaml>=6.0.4"]   # flow2robot
+studio = ["PySide6>=6.12.1", "av>=19.0.1", "grpcio>=1.84.0"]   # python -m MaestroLibrary.studio
 
 [project.urls]
 Homepage = "https://ai94iq.github.io/robotframework-maestrolibrary/"

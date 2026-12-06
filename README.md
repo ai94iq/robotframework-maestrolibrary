@@ -99,6 +99,9 @@ Maestro-only keywords:
   `Set Dark Mode`, `Add Media` (put images or videos in the gallery).
 - Visual: `Capture Element Screenshot` (PNG), `Screenshot Should Match` (compare with a reference
   PNG, whole screen or one element, with a threshold).
+- UI diff: `Save Source` (the view hierarchy to a file), `Source Should Match Baseline` (fails on
+  added, removed or renamed ids, texts and classes, ignoring bounds; writes the baseline when it
+  is missing or `update=True`).
 - `Wait For Animation To End`, `Is Keyboard Shown`.
 - Android: `Start Screen Mirroring` / `Stop Screen Mirroring` (scrcpy).
 

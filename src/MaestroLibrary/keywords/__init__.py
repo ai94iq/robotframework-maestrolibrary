@@ -6,3 +6,4 @@ from ._waiting import WaitingKeywords
 from ._touch import TouchKeywords
 from ._keyevent import KeyeventKeywords
 from ._device import DeviceKeywords
+from ._uidiff import UiDiffKeywords

@@ -98,7 +98,8 @@ class MaestroMCP:
         exe = find_exe(self.command[0])
         if not exe:
             raise MaestroError(f"'{self.command[0]}' not found on PATH. Install the Maestro CLI.")
-        env = dict(os.environ, MAESTRO_CLI_NO_ANALYTICS="1", MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED="true")
+        env = dict(os.environ, MAESTRO_CLI_NO_ANALYTICS="1", MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED="true",
+                   MAESTRO_DISABLE_UPDATE_CHECK="true")
         self._proc = subprocess.Popen(
             [exe, *self.command[1:]],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,

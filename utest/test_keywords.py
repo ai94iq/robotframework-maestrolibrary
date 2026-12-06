@@ -545,3 +545,57 @@ class IOSTest(KeywordTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UiDiffKeywordsTest(KeywordTest):
+    def baseline(self):
+        return os.path.join(tempfile.mkdtemp(), "ui", "login.json")
+
+    def test_missing_baseline_is_written_and_passes(self):
+        path = self.baseline()
+        self.run_kw("source_should_match_baseline", path)
+        with open(path, encoding="utf-8") as f:
+            self.assertEqual(json.load(f), SCREEN)
+
+    def test_same_screen_passes_and_bounds_are_ignored(self):
+        path = self.baseline()
+        moved = [{"rid": "root", "c": [
+            {"txt": "Log in", "cls": "android.widget.Button", "b": "[5,5][99,99]"},
+            {"a11y": "Assigned\n40", "clickable": True},
+            {"rid": "pin", "cls": "android.widget.EditText", "enabled": False, "hint": "Code"},
+        ]}]
+        os.makedirs(os.path.dirname(path))
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(moved, f)
+        self.run_kw("source_should_match_baseline", path)
+
+    def test_changes_are_listed_and_update_rewrites_the_baseline(self):
+        path = self.baseline()
+        changed = [{"rid": "root", "c": [
+            {"txt": "Sign in", "cls": "android.widget.Button"},
+            {"rid": "pin", "cls": "android.widget.EditText"},
+            {"rid": "extra", "cls": "android.widget.Switch"},
+        ]}]
+        os.makedirs(os.path.dirname(path))
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(changed, f)
+        with self.assertRaises(AssertionError) as caught:
+            self.run_kw("source_should_match_baseline", path)
+        message = str(caught.exception)
+        self.assertIn("removed id: 'extra'", message)
+        self.assertIn("renamed android.widget.Button: 'Sign in' -> 'Log in'", message)
+        self.run_kw("source_should_match_baseline", path, update=True)
+        self.run_kw("source_should_match_baseline", path)
+
+    def test_maestro_hierarchy_json_is_read(self):
+        from MaestroLibrary.keywords._uidiff import diff, items
+        hierarchy = {"attributes": {"class": "Screen"}, "children": [
+            {"attributes": {"text": "Go", "resource-id": "go", "class": "Button", "bounds": "[0,0][1,1]"}}]}
+        self.assertIn(("id", "go"), items(hierarchy))
+        self.assertEqual(diff(hierarchy, hierarchy), ([], [], []))
+
+    def test_save_source_writes_the_screen(self):
+        path = self.baseline()
+        self.assertEqual(self.run_kw("save_source", path), os.path.abspath(path))
+        with open(path, encoding="utf-8") as f:
+            self.assertEqual(json.load(f), SCREEN)
