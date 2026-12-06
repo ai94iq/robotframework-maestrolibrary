@@ -152,6 +152,7 @@ python -m MaestroLibrary.studio --app com.android.vending
 Or, without Python, download the Windows `.exe`, Linux `.tar.gz` or macOS `.dmg` from the
 [GitHub release](https://github.com/ai94iq/robotframework-maestrolibrary/releases) (unsigned for now; the release text
 says how to open them). Maestro, adb and scrcpy are still needed on the machine.
+The macOS Studio window has not been run on a real Mac (CI builds and self-checks the bundles only), and Studio has not been tried against an iOS simulator.
 
 A window shows the device screen live; every action you take on it runs on the device while the
 matching Robot line is recorded. What each action records, Inspect mode, shortcuts and platform

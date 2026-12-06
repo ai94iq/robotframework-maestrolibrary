@@ -20,8 +20,8 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = "MaestroLibrary-Studio"
-AV = "19.0.1"                          # built from source against the LGPL FFmpeg
-TOOLS = ["pyinstaller==6.22.3", "pillow==12.3.0", "delvewheel==1.13.2", "delocate==0.13.0"]
+AV = "19.0.2"                          # built from source against the LGPL FFmpeg
+TOOLS = ["pyinstaller==6.22.3", "pillow==13.0.0", "delvewheel==1.13.2", "delocate==0.13.0"]
 
 
 def version():

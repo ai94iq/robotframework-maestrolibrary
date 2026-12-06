@@ -8,7 +8,7 @@ Current work: **MaestroLibrary Studio**. A native Qt (PySide6) window shows the 
 - [x] Task 2: `studio.Session` (actions to keyword runs and recorded lines, escaping), `ae8ee8b`
 - [x] Task 3: `stream.ScrcpyStream` (raw H.264 from scrcpy-server), `afc6226`; scrcpy from PATH only, `fd2c65d`
 - [x] Task 3b: Python floor 3.12; plan.md and handover.md
-- [ ] Task 3b step 5: fms-flutter-automation CI image python:3.14-alpine; on hold until iOS is checked (the user's call)
+- [ ] Task 3b step 5: fms-flutter-automation CI image python:3.14-alpine; iOS hold lifted by the 2026-10-11 iOS simulator run (owner, 2026-12-06); the CI image change itself is still to do
 - [x] Task 4: web layer removed (`b0cf27b`); decoding spike (PyAV chosen); `FrameDecoder`, `StreamReader`, `studio` extra
 - [x] Task 5: `ActionWorker` (ordered steps off the UI thread), `source_tree`; `Session.tree` keeps the nested screen
 - [x] Task 6 code: the Qt window (impeccable Operate mode), `main()`, newest-frame live view, scid per run, `--video-encoder`
@@ -18,12 +18,15 @@ Current work: **MaestroLibrary Studio**. A native Qt (PySide6) window shows the 
 - [x] Typing through adb: plain text on Android goes through `adb shell input text`; other text and secrets stay on Maestro (2026-10-11)
 - [x] Task 7: README and CHANGELOG, skill line (both copies), CI jobs (Qt offscreen on Linux, Windows, macOS; pip-audit over the extras), security pass, wheel check (`d4ef116`)
 - [x] Task 7: CI tests green on ubuntu (check jobs), windows and macos (studio job): last full green run seen at `1120c10`
-- [x] Task 8: desktop bundles (plan `C:/Users/abdoi/.claude/plans/logical-watching-lemon.md`): LGPL decode-only FFmpeg 9.0.2 (`packaging/build_ffmpeg.py`), PyAV built on it, PyInstaller (`packaging/studio.spec`, `packaging/build_bundle.py`), `--self-check` license gate, CI `bundles` job on every run and `release-bundles` on tags
+- [x] Task 8: desktop bundles: LGPL decode-only FFmpeg 9.0.2 (`packaging/build_ffmpeg.py`), PyAV built on it, PyInstaller (`packaging/studio.spec`, `packaging/build_bundle.py`), `--self-check` license gate, CI `bundles` job on every run and `release-bundles` on tags
 - [x] Task 8 Linux: verified in WSL (Ubuntu 26.04) and in CI; macOS arm64 green in CI (self-check only, no Mac here)
 - [x] Task 8 Windows and macOS Intel: all four bundles green in CI at `6431908` (user, 2026-10-11). Windows fixes: bash from PATH (`ede0d9e`), --ffmpeg-dir with forward slashes because setuptools shlex-splits build options (`ea3b2e3`), import libraries copied from bin to lib (`6431908`). Local Windows build: MSYS2 in C:\msys64 plus VS Build Tools 2022, `.exe` 61 MB, self-check LGPL with no GPL parts
 - [x] Task 8: Windows `.exe` against the phone (2026-10-11): the first run opened a console window per adb or maestro call, and closing maestro's stopped the MCP server; fixed with CREATE_NO_WINDOW. Rebuilt: window after 4.3 s, live view and elements, no console windows, clean shutdown
 - [x] End to end 18 of 18 again after the review fixes and adb typing (2026-10-11, phone): typing after a tap records one `Input Text    text\=Search    maestro` line; the saved test replays with robot (PASS, 48 s)
 - [x] Release 0.6.0 (tag `v0.6.0`, 2026-10-11): PyPI and the four Studio bundles with SHA256SUMS on the GitHub release
+- [x] Releases 0.7.0 (2026-10-14), 1.0.0 and 1.0.1 (2026-11-03), 1.0.2 (2026-11-05, latest tag `v1.0.2`); see CHANGELOG.md
+- [ ] Unreleased: snapshot checks match short resource ids (`cd8c185`)
+- [ ] Open: FFmpeg pin 9.0.2 against 9.0.3 and 9.1; Maestro version not recorded (latest cli-2.13.0); signing for the unsigned bundles; macOS desktop and CI Python matrix unverified
 
 ## Measured (2026-10-10, Samsung A70, Android 15)
 
@@ -46,4 +49,4 @@ Current work: **MaestroLibrary Studio**. A native Qt (PySide6) window shows the 
 
 - Frontend: native Qt (PySide6), the user's choice over a browser page.
 - Python 3.12 or newer: 3.10 reached end of life on 2026-10-01, and 3.12 is PyAV's floor.
-- New dependencies are only in the `studio` extra, at their latest versions: PySide6 6.12.0 and av 19.0.1 (checked live 2026-10-10).
+- New dependencies are only in the `studio` extra, at their latest versions: PySide6 6.12.1 and av 19.0.2 (checked live 2026-12-06); the `studio` extra keeps lower bounds.
