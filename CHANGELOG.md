@@ -6,7 +6,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 - [Unreleased](#unreleased)
 - [1.1.0](#110---2026-12-06)
-- [1.0.3](#103---2026-12-06)
 - [1.0.2](#102---2026-11-05)
 - [1.0.1](#101---2026-11-03)
 - [1.0.0](#100---2026-11-03)
@@ -25,11 +24,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
   screen with a saved hierarchy (ids, texts, classes; bounds ignored) and lists what was added,
   removed or renamed. It writes the baseline when none exists or `update=True`. It reads
   `Get Source` and `maestro hierarchy` JSON.
-### Changed
-- `maestro mcp` starts with `MAESTRO_DISABLE_UPDATE_CHECK=true`, so no update notice reaches it.
-- Dependency floors: pyyaml 6.0.4 (`convert` extra), PySide6 6.12.1 (`studio` extra).
-
-## [1.0.3] - 2026-12-06
 ### Fixed
 - `Page Should Contain Element`, `Page Should Not Contain Element` and the other screen
   snapshot checks match `id=` and `id_regex=` against the whole resource id or the part after
@@ -44,6 +38,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
   port 7001 are unchanged from 2.11.0, a pixel mismatch still writes `<reference>_diff.png`
   beside the reference, a `runFlow` to a missing file fails the run, and `toggleDarkMode`,
   `assertDarkMode` and `assertLightMode` run through `Run Flow`.
+- `maestro mcp` starts with `MAESTRO_DISABLE_UPDATE_CHECK=true`, so no update notice reaches it.
+- Dependency floors: pyyaml 6.0.4 (`convert` extra), PySide6 6.12.1 (`studio` extra).
 ### Documentation
 - `Capture Page Screenshot` says its image is downscaled to 2000 px on the longer side, so a
   screen reference made with it never matches `Screenshot Should Match`; `Screenshot Should Match`
