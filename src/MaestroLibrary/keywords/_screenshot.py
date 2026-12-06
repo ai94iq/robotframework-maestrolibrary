@@ -60,9 +60,10 @@ class ScreenshotKeywords:
     def capture_page_screenshot(self, filename: str | None = None) -> str | None:
         """Takes a screenshot of the device screen and shows it in the log.
 
-        Maestro returns JPEG data, whatever the `filename` extension. Without a `filename`, the file is saved as
-        ``maestro-screenshot-<n>.jpg`` in the output directory. With ``filename=EMBED``,
-        the image goes into log.html and nothing is written to disk.
+        Maestro returns JPEG data, whatever the `filename` extension, downscaled to at most 2000 px
+        on its longer side, so it is not a reference for `Screenshot Should Match`. Without a
+        `filename`, the file is saved as ``maestro-screenshot-<n>.jpg`` in the output directory.
+        With ``filename=EMBED``, the image goes into log.html and nothing is written to disk.
         Returns the file path, or None when embedded.
         """
         content = self.lib.mcp.call_tool("take_screenshot", {"device_id": self.lib.device_id()})
@@ -99,10 +100,11 @@ class ScreenshotKeywords:
     def screenshot_should_match(self, reference: str, threshold: float = 95, locator: str | None = None):
         """Fails unless the screen, or the element matching `locator`, matches the PNG `reference` by at
         least `threshold` percent. The images must have the same size, so make an element reference with
-        `Capture Element Screenshot` on the same device.
+        `Capture Element Screenshot` on the same device. A screen reference from `Capture Page Screenshot`
+        never matches: that image is downscaled (898x2000 against 1344x2992 measured).
 
         On a pixel difference Maestro writes ``<reference>_diff.png`` beside the reference (measured
-        with Maestro 2.12.1); the failure shows that image in the log.
+        with Maestro 2.13.0); the failure shows that image in the log.
 
         | `Screenshot Should Match` | ${CURDIR}/refs/logo.png | locator=id=logo |
         """
